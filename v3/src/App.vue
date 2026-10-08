@@ -31,5 +31,5 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
-const activeMenu = computed(() => route.path)
+const activeMenu = computed(() => (route.path.startsWith('/demo/') ? '/practice' : route.path))
 </script>

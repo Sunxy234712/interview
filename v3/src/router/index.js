@@ -1,5 +1,25 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
+const demoTitles = {
+  directive: '自定义指令',
+  'custom-event': '自定义事件',
+  diff: 'DIFF 算法',
+  defineProperty: 'defineProperty 缺点',
+  'vuex-watch': '监听 Vuex / Pinia'
+}
+
+const demoModules = import.meta.glob('../views/demoCode/*.vue')
+
+const demoRoutes = Object.keys(demoModules).map((filePath) => {
+  const name = filePath.split('/').pop().replace('.vue', '')
+  return {
+    path: `/demo/${name}`,
+    name: `Demo-${name}`,
+    component: demoModules[filePath],
+    meta: { title: demoTitles[name] || name }
+  }
+})
+
 const routes = [
   {
     path: '/',
@@ -25,6 +45,7 @@ const routes = [
     component: () => import('@/views/Practice.vue'),
     meta: { title: '练习场地' }
   },
+  ...demoRoutes,
   {
     path: '/about',
     name: 'About',

@@ -1,0 +1,24 @@
+---
+description: Vue 3 练习页放到 demoCode，按知识点命名，通过 /demo/文件名 访问
+alwaysApply: true
+---
+
+# Vue 3 练习页约定
+
+学习或演示 Vue 3 知识点时，练习页面放到 `src/views/demoCode/`，不要放在 `src/views/` 根目录，也不要往顶部导航加菜单项。
+
+## 命名与访问
+
+- 文件名用知识点英文名，例如 `directive.vue`、`lifecycle.vue`、`computed.vue`
+- `src/router/index.js` 会用 `import.meta.glob` 自动注册，路径为 `/demo/{文件名}`
+- 新建文件后即可访问，不要为每个练习页手写一条路由
+- 需要中文标题时，在 `demoTitles` 里补一项，例如 `directive: '自定义指令'`
+
+## 示例
+
+新增生命周期练习页：
+
+- 文件：`src/views/demoCode/lifecycle.vue`
+- 访问：`http://localhost:5173/demo/lifecycle`
+
+练习页目录入口是 `/practice`，它会列出 `demoCode` 下已有页面。
